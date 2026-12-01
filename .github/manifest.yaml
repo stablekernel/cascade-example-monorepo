@@ -42,7 +42,19 @@ ci:
             workflow: .github/workflows/deploy-web.yaml
             triggers:
               - apps/web/**
-  state: {}
+  state:
+    components:
+      api:
+        dev:
+          sha: 0e644b65cb6bb684e816a3139ca10061bdd93f99
+          version: api-0.1.0-rc.0
+          committed_at: "2026-12-01T09:16:41Z"
+          committed_by: joshua-temple
+          deploys:
+            api:
+              sha: 0e644b65cb6bb684e816a3139ca10061bdd93f99
+              deployed_at: "2026-12-01T09:16:41Z"
+              deployed_by: joshua-temple
   latest_release:
     components:
       api:
