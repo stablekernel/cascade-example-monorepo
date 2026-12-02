@@ -77,9 +77,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
         with:
-          version: v1.1.4-rc.0
+          version: v1.1.4-rc.1
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -128,9 +128,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
         with:
-          version: v1.1.4-rc.0
+          version: v1.1.4-rc.1
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -247,9 +247,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
         with:
-          version: v1.1.4-rc.0
+          version: v1.1.4-rc.1
           token: ${{ github.token }}
       - name: Validate manifest
         run: |
@@ -309,28 +309,20 @@ jobs:
     name: Deploy api
     needs: [context, build-api]
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'cascade-hotfix')
-    environment: ${{ needs.context.outputs.target_env }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Run deploy api
-        env:
-          DEPLOY_ENV: ${{ needs.context.outputs.target_env }}
-          DEPLOY_SHA: ${{ github.event.pull_request.merge_commit_sha }}
-        run: |
-          echo "deploy api via ./.github/workflows/deploy-api.yaml to $DEPLOY_ENV at $DEPLOY_SHA"
+    uses: ./.github/workflows/deploy-api.yaml
+    with:
+      environment: ${{ needs.context.outputs.target_env }}
+      sha: ${{ github.event.pull_request.merge_commit_sha }}
+
   rollback-api:
     name: Rollback api
     needs: [context, deploy-api]
     if: always() && needs.context.outputs.rollback_sha != '' && needs.deploy-api.result == 'failure'
-    environment: ${{ needs.context.outputs.target_env }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Rollback deploy api
-        env:
-          ROLLBACK_ENV: ${{ needs.context.outputs.target_env }}
-          ROLLBACK_SHA: ${{ needs.context.outputs.rollback_sha }}
-        run: |
-          echo "rollback api in $ROLLBACK_ENV to $ROLLBACK_SHA"
+    uses: ./.github/workflows/deploy-api.yaml
+    with:
+      environment: ${{ needs.context.outputs.target_env }}
+      sha: ${{ needs.context.outputs.rollback_sha }}
+
   finalize:
     name: Finalize Hotfix
     needs: [context, deploy-api]
@@ -348,9 +340,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.1.4-rc.1
         with:
-          version: v1.1.4-rc.0
+          version: v1.1.4-rc.1
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
