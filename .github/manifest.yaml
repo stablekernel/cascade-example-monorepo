@@ -94,17 +94,23 @@ ci:
                           committed_at: "2026-12-03T09:17:55Z"
                           committed_by: joshua-temple
                 prod:
-                    sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
-                    version: api-0.2.0
-                    committed_at: "2026-12-03T09:34:23Z"
+                    sha: 1886df405cfa1640cf7e31c51c9130bbad9b1a2e
+                    version: api-0.1.1
+                    committed_at: "2026-12-03T09:35:56Z"
                     committed_by: joshua-temple
                     deploys:
                         api:
-                            sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
-                            version: api-0.2.0
-                            deployed_at: "2026-12-03T09:34:23Z"
+                            sha: 1886df405cfa1640cf7e31c51c9130bbad9b1a2e
+                            version: api-0.1.1
+                            deployed_at: "2026-12-03T09:35:56Z"
                             deployed_by: joshua-temple
+                    ref: rollback/api/prod
+                    base_sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
                     previous:
+                        - sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                          version: api-0.2.0
+                          committed_at: "2026-12-03T09:34:23Z"
+                          committed_by: joshua-temple
                         - sha: 1886df405cfa1640cf7e31c51c9130bbad9b1a2e
                           version: api-0.1.1
                           committed_at: "2026-12-03T09:32:35Z"
