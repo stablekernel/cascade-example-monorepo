@@ -56,21 +56,21 @@ ci:
                             deployed_at: "2026-12-03T09:30:27Z"
                             deployed_by: joshua-temple
                 staging:
-                    sha: af6dd51ade43592a84b24845e3d272aa0dcb9735
-                    version: api-0.2.0-rc.1.hotfix.1
-                    committed_at: "2026-12-03T09:31:49Z"
+                    sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                    version: api-0.2.0-rc.2
+                    committed_at: "2026-12-03T09:34:23Z"
                     committed_by: joshua-temple
                     deploys:
                         api:
-                            sha: 56cec40cf786cdc7c11f7a7f6e1c5e7dddf4b1a4
-                            version: api-0.2.0-rc.1
-                            deployed_at: "2026-12-03T09:28:18Z"
+                            sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                            version: api-0.2.0-rc.2
+                            deployed_at: "2026-12-03T09:34:23Z"
                             deployed_by: joshua-temple
-                    ref: env/api/staging
-                    base_sha: 56cec40cf786cdc7c11f7a7f6e1c5e7dddf4b1a4
-                    patches:
-                        - a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
                     previous:
+                        - sha: af6dd51ade43592a84b24845e3d272aa0dcb9735
+                          version: api-0.2.0-rc.1.hotfix.1
+                          committed_at: "2026-12-03T09:31:49Z"
+                          committed_by: joshua-temple
                         - sha: 56cec40cf786cdc7c11f7a7f6e1c5e7dddf4b1a4
                           version: api-0.2.0-rc.1
                           committed_at: "2026-12-03T09:28:18Z"
@@ -84,26 +84,31 @@ ci:
                           committed_at: "2026-12-03T09:16:49Z"
                           committed_by: joshua-temple
                 release:
-                    sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
-                    version: api-0.1.0
-                    committed_at: "2026-12-03T09:17:55Z"
+                    sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                    version: api-0.2.0
+                    committed_at: "2026-12-03T09:34:23Z"
                     committed_by: joshua-temple
+                    previous:
+                        - sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
+                          version: api-0.1.0
+                          committed_at: "2026-12-03T09:17:55Z"
+                          committed_by: joshua-temple
                 prod:
-                    sha: 1886df405cfa1640cf7e31c51c9130bbad9b1a2e
-                    version: api-0.1.1
-                    committed_at: "2026-12-03T09:32:35Z"
+                    sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                    version: api-0.2.0
+                    committed_at: "2026-12-03T09:34:23Z"
                     committed_by: joshua-temple
                     deploys:
                         api:
-                            sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
-                            version: api-0.1.0
-                            deployed_at: "2026-12-03T09:17:55Z"
+                            sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                            version: api-0.2.0
+                            deployed_at: "2026-12-03T09:34:23Z"
                             deployed_by: joshua-temple
-                    ref: env/api/prod
-                    base_sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
-                    patches:
-                        - a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
                     previous:
+                        - sha: 1886df405cfa1640cf7e31c51c9130bbad9b1a2e
+                          version: api-0.1.1
+                          committed_at: "2026-12-03T09:32:35Z"
+                          committed_by: joshua-temple
                         - sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
                           version: api-0.1.0
                           committed_at: "2026-12-03T09:17:55Z"
@@ -149,9 +154,9 @@ ci:
     latest_release:
         components:
             api:
-                version: api-0.1.0
-                sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
-                released_on: "2026-12-03T09:17:55Z"
+                version: api-0.2.0
+                sha: a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                released_on: "2026-12-03T09:34:23Z"
             web:
                 version: web-0.1.0
                 sha: e055e9da5628bd7d6ef949b890ca9bd96013c9d9
