@@ -89,9 +89,9 @@ ci:
                     committed_at: "2026-12-03T09:17:55Z"
                     committed_by: joshua-temple
                 prod:
-                    sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
-                    version: api-0.1.0
-                    committed_at: "2026-12-03T09:17:55Z"
+                    sha: 1886df405cfa1640cf7e31c51c9130bbad9b1a2e
+                    version: api-0.1.1
+                    committed_at: "2026-12-03T09:32:35Z"
                     committed_by: joshua-temple
                     deploys:
                         api:
@@ -99,6 +99,15 @@ ci:
                             version: api-0.1.0
                             deployed_at: "2026-12-03T09:17:55Z"
                             deployed_by: joshua-temple
+                    ref: env/api/prod
+                    base_sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
+                    patches:
+                        - a15e326d7af7551e00e0e1c4d2745f1e3c329cbb
+                    previous:
+                        - sha: 93d166c2b1bbafe5c409c1e8518703f99a8f98f8
+                          version: api-0.1.0
+                          committed_at: "2026-12-03T09:17:55Z"
+                          committed_by: joshua-temple
             web:
                 dev:
                     sha: d7a0dba13a284d353cbee8c87444a2ac6bc8a163
