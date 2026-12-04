@@ -84,14 +84,14 @@ ci:
               deployed_by: joshua-temple
       web:
         dev:
-          sha: 9779d70518919558013c0043dee8de3f92d61b28
-          version: web-0.1.0-rc.0
-          committed_at: "2026-12-04T09:07:06Z"
+          sha: 2ac34c61acbabb0111f0f89c58ea321c0570af94
+          version: web-0.2.0-rc.0
+          committed_at: "2026-12-04T09:12:27Z"
           committed_by: joshua-temple
           deploys:
             web:
-              sha: 9779d70518919558013c0043dee8de3f92d61b28
-              deployed_at: "2026-12-04T09:07:06Z"
+              sha: 2ac34c61acbabb0111f0f89c58ea321c0570af94
+              deployed_at: "2026-12-04T09:12:27Z"
               deployed_by: joshua-temple
         staging:
           sha: 9779d70518919558013c0043dee8de3f92d61b28
