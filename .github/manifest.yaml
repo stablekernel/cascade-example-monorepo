@@ -56,21 +56,21 @@ ci:
                             deployed_at: "2026-12-08T09:03:39Z"
                             deployed_by: joshua-temple
                 staging:
-                    sha: 42e5b9941072244d3ffbe849332d193c692642f7
-                    version: api-0.1.0-rc.0.hotfix.1
-                    committed_at: "2026-12-08T09:05:09Z"
+                    sha: 80ccdd1953bb5b8ab514efb4cc895ab6e43dd822
+                    version: api-0.2.0-rc.1
+                    committed_at: "2026-12-08T09:07:00Z"
                     committed_by: joshua-temple
                     deploys:
                         api:
-                            sha: b95d578bf9266248698b4daaa1cd8cd59cd09722
-                            version: api-0.1.0-rc.0
-                            deployed_at: "2026-12-08T08:55:04Z"
+                            sha: 80ccdd1953bb5b8ab514efb4cc895ab6e43dd822
+                            version: api-0.2.0-rc.1
+                            deployed_at: "2026-12-08T09:07:00Z"
                             deployed_by: joshua-temple
-                    ref: env/api/staging
-                    base_sha: b95d578bf9266248698b4daaa1cd8cd59cd09722
-                    patches:
-                        - 80ccdd1953bb5b8ab514efb4cc895ab6e43dd822
                     previous:
+                        - sha: 42e5b9941072244d3ffbe849332d193c692642f7
+                          version: api-0.1.0-rc.0.hotfix.1
+                          committed_at: "2026-12-08T09:05:09Z"
+                          committed_by: joshua-temple
                         - sha: b95d578bf9266248698b4daaa1cd8cd59cd09722
                           version: api-0.1.0-rc.0
                           committed_at: "2026-12-08T08:55:04Z"
