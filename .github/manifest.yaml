@@ -46,14 +46,14 @@ ci:
     components:
       api:
         dev:
-          sha: 294c4f2cdfba0b007c9f70c666d0b399de9d298a
-          version: api-0.2.0-rc.2
-          committed_at: "2026-12-10T09:57:08Z"
+          sha: 2bd5e14e57bc4d58038d79c7141727bbd084ecfd
+          version: api-0.3.0-rc.0
+          committed_at: "2026-12-10T10:05:44Z"
           committed_by: joshua-temple
           deploys:
             api:
-              sha: 294c4f2cdfba0b007c9f70c666d0b399de9d298a
-              deployed_at: "2026-12-10T09:57:08Z"
+              sha: 2bd5e14e57bc4d58038d79c7141727bbd084ecfd
+              deployed_at: "2026-12-10T10:05:44Z"
               deployed_by: joshua-temple
         staging:
           sha: 294c4f2cdfba0b007c9f70c666d0b399de9d298a
