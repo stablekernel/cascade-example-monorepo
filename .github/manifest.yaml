@@ -1,67 +1,78 @@
 ci:
-  config:
-    schema_version: 1
-    trunk_branch: main
-    environments:
-      - dev
-      - staging
-      - prod
-    cli_version: v1.2.3-rc.1
-    cli_version_sha: f45ec7aefecf113bbcb9dcd83b31222286929d0d
-    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-    manifest_file: .github/manifest.yaml
-    manifest_key: ci
-    shared_paths:
-      - libs/common/**
-    components:
-      api:
-        path: services/api
-        tag_grammar:
-          prefix: api-
-        builds:
-          - name: api
-            workflow: .github/workflows/build-api.yaml
-            triggers:
-              - services/api/**
-        deploys:
-          - name: api
-            workflow: .github/workflows/deploy-api.yaml
-            triggers:
-              - services/api/**
-      web:
-        path: apps/web
-        tag_grammar:
-          prefix: web-
-        builds:
-          - name: web
-            workflow: .github/workflows/build-web.yaml
-            triggers:
-              - apps/web/**
-        deploys:
-          - name: web
-            workflow: .github/workflows/deploy-web.yaml
-            triggers:
-              - apps/web/**
-  state:
-    components:
-      api:
-        dev:
-          sha: 0c3f1fbf581fa19d09bc32dfa177ee2f9c0558a3
-          version: api-0.1.0-rc.0
-          committed_at: "2026-12-21T06:26:58Z"
-          committed_by: joshua-temple
-          deploys:
+    config:
+        schema_version: 1
+        trunk_branch: main
+        environments:
+            - dev
+            - staging
+            - prod
+        cli_version: v1.2.3-rc.1
+        cli_version_sha: f45ec7aefecf113bbcb9dcd83b31222286929d0d
+        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+        manifest_file: .github/manifest.yaml
+        manifest_key: ci
+        shared_paths:
+            - libs/common/**
+        components:
             api:
-              sha: 0c3f1fbf581fa19d09bc32dfa177ee2f9c0558a3
-              deployed_at: "2026-12-21T06:26:58Z"
-              deployed_by: joshua-temple
-  latest_release:
-    components:
-      api:
-        version: api-0.3.0
-        sha: 32e6eb59c30b0adf3617ed92da6cec4e73b33cbe
-        released_on: "2026-12-14T07:01:00Z"
-      web:
-        version: web-0.1.0
-        sha: dab17128ad62c19232a399b656d483df4e6f77f4
-        released_on: "2026-12-14T06:41:17Z"
+                path: services/api
+                tag_grammar:
+                    prefix: api-
+                builds:
+                    - name: api
+                      workflow: .github/workflows/build-api.yaml
+                      triggers:
+                        - services/api/**
+                deploys:
+                    - name: api
+                      workflow: .github/workflows/deploy-api.yaml
+                      triggers:
+                        - services/api/**
+            web:
+                path: apps/web
+                tag_grammar:
+                    prefix: web-
+                builds:
+                    - name: web
+                      workflow: .github/workflows/build-web.yaml
+                      triggers:
+                        - apps/web/**
+                deploys:
+                    - name: web
+                      workflow: .github/workflows/deploy-web.yaml
+                      triggers:
+                        - apps/web/**
+    state:
+        components:
+            api:
+                dev:
+                    sha: 0c3f1fbf581fa19d09bc32dfa177ee2f9c0558a3
+                    version: api-0.1.0-rc.0
+                    committed_at: "2026-12-21T06:26:58Z"
+                    committed_by: joshua-temple
+                    deploys:
+                        api:
+                            sha: 0c3f1fbf581fa19d09bc32dfa177ee2f9c0558a3
+                            deployed_at: "2026-12-21T06:26:58Z"
+                            deployed_by: joshua-temple
+                staging:
+                    sha: 0c3f1fbf581fa19d09bc32dfa177ee2f9c0558a3
+                    version: api-0.1.0-rc.0
+                    committed_at: "2026-12-21T06:28:12Z"
+                    committed_by: joshua-temple
+                    deploys:
+                        api:
+                            sha: 0c3f1fbf581fa19d09bc32dfa177ee2f9c0558a3
+                            version: api-0.1.0-rc.0
+                            deployed_at: "2026-12-21T06:28:12Z"
+                            deployed_by: joshua-temple
+    latest_release:
+        components:
+            api:
+                version: api-0.3.0
+                sha: 32e6eb59c30b0adf3617ed92da6cec4e73b33cbe
+                released_on: "2026-12-14T07:01:00Z"
+            web:
+                version: web-0.1.0
+                sha: dab17128ad62c19232a399b656d483df4e6f77f4
+                released_on: "2026-12-14T06:41:17Z"
