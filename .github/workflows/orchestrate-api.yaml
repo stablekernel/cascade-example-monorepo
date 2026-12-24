@@ -51,10 +51,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.2.4-rc.0
+          version: v1.3.0-rc.0
       - name: Run Setup
         id: setup
         env:
@@ -128,10 +128,10 @@ jobs:
             echo "_No outputs produced_" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@v1.2.4-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.2.4-rc.0
+          version: v1.3.0-rc.0
       - name: Generate Changelog
         id: changelog
         env:
@@ -164,7 +164,8 @@ jobs:
           VERSION: ${{ needs.setup.outputs.version }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' }}
           ENVIRONMENT: ${{ github.event.inputs.environment || 'dev' }}
-          API_RESULT: ${{ needs.deploy-api.result }}
+          DEPLOY_RESULT_API: ${{ needs.deploy-api.result }}
+          BUILD_RESULT_API: ${{ needs.build-api.result }}
         run: |
           MANIFEST_FILE=".github/manifest.yaml"
           MANIFEST_KEY="ci"
@@ -184,10 +185,15 @@ jobs:
             yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.version = \"$VERSION\"" "$MANIFEST_FILE"
             yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.committed_at = \"$TIMESTAMP\"" "$MANIFEST_FILE"
             yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.committed_by = \"${{ github.actor }}\"" "$MANIFEST_FILE"
-            if [[ "$API_RESULT" == "success" ]]; then
+            if [[ "$DEPLOY_RESULT_API" == "success" ]]; then
               yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.deploys.api.sha = \"$HEAD_SHA\"" "$MANIFEST_FILE"
               yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.deploys.api.deployed_at = \"$TIMESTAMP\"" "$MANIFEST_FILE"
               yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.deploys.api.deployed_by = \"${{ github.actor }}\"" "$MANIFEST_FILE"
+            fi
+            if [[ "$BUILD_RESULT_API" == "success" ]]; then
+              yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.builds.api.sha = \"$HEAD_SHA\"" "$MANIFEST_FILE"
+              yq eval -i ".$MANIFEST_KEY.state.components.api.$ENVIRONMENT.builds.api.successful_sha = \"$HEAD_SHA\"" "$MANIFEST_FILE"
+              yq eval -i "del(.$MANIFEST_KEY.state.components.api.$ENVIRONMENT.builds.api.artifact_id)" "$MANIFEST_FILE"
             fi
           }
           
